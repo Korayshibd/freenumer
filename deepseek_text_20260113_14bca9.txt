@@ -1,0 +1,6 @@
+1. Node.js ইন্সটল করুন
+2. প্রোজেক্ট ফোল্ডার তৈরি করুন
+3. package.json ফাইল তৈরি করুন
+4. npm install express body-parser cors twilio
+5. server.js ফাইল রান করুন: node server.js
+6. ব্রাউজারে http://localhost:3000 ওপেন করুন

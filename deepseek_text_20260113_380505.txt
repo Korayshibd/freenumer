@@ -1,0 +1,5 @@
+1. ফ্রন্টএন্ড: HTML, CSS, JavaScript
+2. ব্যাকএন্ড: Node.js/Express বা PHP
+3. ডাটাবেস: MySQL বা MongoDB
+4. এসএমএস API: বিভিন্ন থার্ড-পার্টি API (Twilio, Vonage, etc.)
+5. নম্বর পুল: ভার্চুয়াল নম্বরের ডাটাবেস

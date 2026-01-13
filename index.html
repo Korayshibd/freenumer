@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টেম্পোরারি এসএমএস রিসিভার - ভার্চুয়াল নম্বর</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 25px;
+        }
+        
+        .left-panel {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-right: 1px solid #e1e1e1;
+        }
+        
+        .right-panel {
+            flex: 2;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #4a00e0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .phone-number-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 1px solid #e1e1e1;
+        }
+        
+        .phone-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #4a00e0;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-copy {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+        }
+        
+        .btn-new-number {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+        }
+        
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .service-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #e1e1e1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #8e2de2;
+        }
+        
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #4a00e0;
+        }
+        
+        .sms-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e1e1e1;
+        }
+        
+        .sms-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4a00e0;
+        }
+        
+        .sms-sender {
+            font-weight: 600;
+            color: #4a00e0;
+            margin-bottom: 5px;
+        }
+        
+        .sms-text {
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .sms-time {
+            font-size: 0.85rem;
+            color: #777;
+            text-align: right;
+        }
+        
+        .no-sms {
+            text-align: center;
+            color: #777;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+        }
+        
+        .refresh-info {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ff416c;
+            margin: 10px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #e1e1e1;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                border-right: none;
+                border-bottom: 1px solid #e1e1e1;
+            }
+            
+            .phone-number {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>টেম্পোরারি এসএমএস রিসিভার</h1>
+            <p>যেকোনো ওয়েবসাইটে ভেরিফিকেশনের জন্য অস্থায়ী ফোন নম্বর</p>
+        </header>
+        
+        <div class="content">
+            <div class="left-panel">
+                <h2 class="section-title">আপনার ভার্চুয়াল নম্বর</h2>
+                
+                <div class="phone-number-box">
+                    <p>এই নম্বরটি ব্যবহার করুন যেকোনো সাইটে রেজিস্ট্রেশনের জন্য:</p>
+                    <div class="phone-number" id="phoneNumber">+1 (234) 567-8900</div>
+                    <p>এই নম্বরটি <span class="timer" id="timer">10:00</span> মিনিটের জন্য সক্রিয় থাকবে</p>
+                    
+                    <button class="btn btn-copy" id="copyBtn">নম্বর কপি করুন</button>
+                    <button class="btn btn-new-number" id="newNumberBtn">নতুন নম্বর পান</button>
+                </div>
+                
+                <h2 class="section-title">জনপ্রিয় সাইটসমূহ</h2>
+                <p>এই সাইটগুলোতে রেজিস্ট্রেশনের জন্য উপরের নম্বরটি ব্যবহার করুন:</p>
+                
+                <div class="service-list">
+                    <div class="service-item" data-service="facebook">
+                        <div class="service-icon">f</div>
+                        <div>Facebook</div>
+                    </div>
+                    <div class="service-item" data-service="google">
+                        <div class="service-icon">G</div>
+                        <div>Google</div>
+                    </div>
+                    <div class="service-item" data-service="whatsapp">
+                        <div class="service-icon">W</div>
+                        <div>WhatsApp</div>
+                    </div>
+                    <div class="service-item" data-service="telegram">
+                        <div class="service-icon">T</div>
+                        <div>Telegram</div>
+                    </div>
+                    <div class="service-item" data-service="twitter">
+                        <div class="service-icon">t</div>
+                        <div>Twitter</div>
+                    </div>
+                    <div class="service-item" data-service="microsoft">
+                        <div class="service-icon">M</div>
+                        <div>Microsoft</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                <h2 class="section-title">প্রাপ্ত এসএমএস</h2>
+                <div class="sms-container" id="smsContainer">
+                    <div class="no-sms" id="noSmsMessage">
+                        কোন এসএমএস পাওয়া যায়নি।<br>
+                        আপনার ভার্চুয়াল নম্বরটি ব্যবহার করুন এবং এসএমএস এখানে দেখতে পাবেন।
+                    </div>
+                    <!-- SMS messages will be loaded here dynamically -->
+                </div>
+                
+                <div class="refresh-info">
+                    এসএমএস গুলো স্বয়ংক্রিয়ভাবে রিফ্রেশ হয়। ম্যানুয়ালি রিফ্রেশ করতে এখানে ক্লিক করুন: 
+                    <button class="btn" id="refreshBtn" style="padding: 8px 15px; font-size: 0.9rem;">রিফ্রেশ করুন</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>এই সার্ভিসটি শুধুমাত্র বৈধ উদ্দেশ্যে ব্যবহার করুন। প্রাইভেসি নীতির জন্য আমরা এসএমএস ডাটা সংরক্ষণ করি না।</p>
+            <p>© ২০২৩ টেম্পোরারি এসএমএস রিসিভার | সকল অধিকার সংরক্ষিত</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const phoneNumberElement = document.getElementById('phoneNumber');
+            const copyBtn = document.getElementById('copyBtn');
+            const newNumberBtn = document.getElementById('newNumberBtn');
+            const smsContainer = document.getElementById('smsContainer');
+            const noSmsMessage = document.getElementById('noSmsMessage');
+            const refreshBtn = document.getElementById('refreshBtn');
+            const timerElement = document.getElementById('timer');
+            
+            // Current phone number and SMS data
+            let currentNumber = '+1 (234) 567-8900';
+            let smsMessages = [];
+            let timerSeconds = 600; // 10 minutes
+            
+            // Service names in Bangla
+            const serviceNames = {
+                'facebook': 'ফেসবুক',
+                'google': 'গুগল',
+                'whatsapp': 'হোয়াটসঅ্যাপ',
+                'telegram': 'টেলিগ্রাম',
+                'twitter': 'টুইটার',
+                'microsoft': 'মাইক্রোসফট',
+                'unknown': 'অজানা'
+            };
+            
+            // Initialize timer
+            const startTimer = () => {
+                const timerInterval = setInterval(() => {
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerInterval);
+                        timerElement.textContent = '০০:০০';
+                        // Auto generate new number when timer expires
+                        generateNewNumber();
+                        return;
+                    }
+                    
+                    timerSeconds--;
+                    const minutes = Math.floor(timerSeconds / 60);
+                    const seconds = timerSeconds % 60;
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                }, 1000);
+            };
+            
+            // Start the timer
+            startTimer();
+            
+            // Generate a new virtual phone number
+            const generateNewNumber = () => {
+                const countryCodes = ['+1', '+44', '+61', '+49', '+33'];
+                const randomCode = countryCodes[Math.floor(Math.random() * countryCodes.length)];
+                
+                // Generate random number
+                const randomNumber = Math.floor(1000000000 + Math.random() * 9000000000);
+                const formattedNumber = `${randomCode} (${randomNumber.toString().substring(0, 3)}) ${randomNumber.toString().substring(3, 6)}-${randomNumber.toString().substring(6)}`;
+                
+                currentNumber = formattedNumber;
+                phoneNumberElement.textContent = currentNumber;
+                
+                // Reset timer
+                timerSeconds = 600;
+                
+                // Clear SMS messages
+                smsMessages = [];
+                renderSmsMessages();
+                
+                // Show notification
+                alert('নতুন নম্বর জেনারেট করা হয়েছে: ' + currentNumber);
+            };
+            
+            // Copy phone number to clipboard
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(currentNumber.replace(/\s+/g, ''))
+                    .then(() => {
+                        // Change button text temporarily
+                        const originalText = copyBtn.textContent;
+                        copyBtn.textContent = 'কপি করা হয়েছে!';
+                        copyBtn.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+                        
+                        setTimeout(() => {
+                            copyBtn.textContent = originalText;
+                            copyBtn.style.background = 'linear-gradient(to right, #00b09b, #96c93d)';
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('ক্লিপবোর্ডে কপি করতে সমস্যা: ', err);
+                        alert('নম্বরটি ম্যানুয়ালি কপি করুন: ' + currentNumber);
+                    });
+            });
+            
+            // Generate new number when button clicked
+            newNumberBtn.addEventListener('click', generateNewNumber);
+            
+            // Render SMS messages to the UI
+            const renderSmsMessages = () => {
+                // Clear container
+                smsContainer.innerHTML = '';
+                
+                if (smsMessages.length === 0) {
+                    smsContainer.appendChild(noSmsMessage);
+                    noSmsMessage.style.display = 'block';
+                    return;
+                }
+                
+                noSmsMessage.style.display = 'none';
+                
+                // Add each SMS message
+                smsMessages.forEach((sms, index) => {
+                    const smsElement = document.createElement('div');
+                    smsElement.className = 'sms-item';
+                    
+                    // Format service name
+                    const serviceName = serviceNames[sms.service] || serviceNames['unknown'];
+                    
+                    smsElement.innerHTML = `
+                        <div class="sms-sender">${serviceName} থেকে এসএমএস</div>
+                        <div class="sms-text">${sms.text}</div>
+                        <div class="sms-time">${sms.time}</div>
+                    `;
+                    
+                    smsContainer.appendChild(smsElement);
+                });
+            };
+            
+            // Simulate receiving SMS messages (in a real app, this would come from a backend API)
+            const simulateIncomingSms = () => {
+                // Random services
+                const services = ['facebook', 'google', 'whatsapp', 'telegram', 'twitter', 'microsoft'];
+                const service = services[Math.floor(Math.random() * services.length)];
+                
+                // Random verification codes
+                const codes = ['123456', '789012', '345678', '901234', '567890'];
+                const code = codes[Math.floor(Math.random() * codes.length)];
+                
+                // Random SMS texts
+                const smsTexts = [
+                    `আপনার ভেরিফিকেশন কোড: ${code}`,
+                    `${serviceNames[service]} এর জন্য কোড: ${code}`,
+                    `সিকিউরিটি কোড: ${code}, এটি কারো সাথে শেয়ার করবেন না`,
+                    `${code} হল আপনার ${serviceNames[service]} ভেরিফিকেশন কোড`
+                ];
+                
+                const text = smsTexts[Math.floor(Math.random() * smsTexts.length)];
+                
+                // Current time
+                const now = new Date();
+                const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+                
+                // Add to SMS list
+                smsMessages.unshift({
+                    service: service,
+                    text: text,
+                    time: timeString
+                });
+                
+                // Keep only last 10 messages
+                if (smsMessages.length > 10) {
+                    smsMessages = smsMessages.slice(0, 10);
+                }
+                
+                // Update UI
+                renderSmsMessages();
+            };
+            
+            // Refresh SMS messages
+            refreshBtn.addEventListener('click', () => {
+                // In a real app, this would fetch new messages from the server
+                // For demo, we'll simulate receiving a new message with 30% probability
+                if (Math.random() < 0.3) {
+                    simulateIncomingSms();
+                }
+            });
+            
+            // Auto-generate SMS messages periodically (for demo)
+            setInterval(() => {
+                // 10% chance to get a new SMS every 10 seconds
+                if (Math.random() < 0.1) {
+                    simulateIncomingSms();
+                }
+            }, 10000);
+            
+            // Service item click event
+            document.querySelectorAll('.service-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const service = this.getAttribute('data-service');
+                    alert(`${serviceNames[service]} এর জন্য ${currentNumber} নম্বরটি ব্যবহার করুন।`);
+                    
+                    // Simulate receiving an SMS for this service
+                    setTimeout(() => {
+                        const now = new Date();
+                        const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+                        
+                        const codes = ['123456', '789012', '345678', '901234', '567890'];
+                        const code = codes[Math.floor(Math.random() * codes.length)];
+                        
+                        smsMessages.unshift({
+                            service: service,
+                            text: `${serviceNames[service]} এর ভেরিফিকেশন কোড: ${code}`,
+                            time: timeString
+                        });
+                        
+                        // Keep only last 10 messages
+                        if (smsMessages.length > 10) {
+                            smsMessages = smsMessages.slice(0, 10);
+                        }
+                        
+                        renderSmsMessages();
+                    }, 2000);
+                });
+            });
+            
+            // Add some initial SMS for demo
+            setTimeout(() => {
+                simulateIncomingSms();
+            }, 1500);
+            
+            setTimeout(() => {
+                simulateIncomingSms();
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
